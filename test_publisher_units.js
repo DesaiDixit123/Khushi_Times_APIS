@@ -123,6 +123,90 @@ const helper = require('./utilities/helper');
         assert.strictEqual(typeof limitHelper.validatePublishingLimitMiddleware, 'function');
         console.log('✅ Package Limit Helper PASSED!');
 
+        // 9. Test News Schema & Content Blocks
+        console.log('📌 Testing News Schema & Content Blocks...');
+        const newsSchema = require('./models/news/news.model');
+        assert.ok(newsSchema.path('title'), 'News schema must contain title');
+        assert.ok(newsSchema.path('contentBlocks'), 'News schema must contain contentBlocks array');
+        assert.ok(newsSchema.path('readCount'), 'News schema must contain readCount');
+        assert.ok(newsSchema.path('likeCount'), 'News schema must contain likeCount');
+        assert.ok(newsSchema.path('commentCount'), 'News schema must contain commentCount');
+        assert.strictEqual(newsSchema.path('status').enumValues.includes('PENDING_REVIEW'), true, 'Status must include PENDING_REVIEW');
+        assert.strictEqual(newsSchema.path('status').enumValues.includes('PUBLISHED'), true, 'Status must include PUBLISHED');
+        console.log('✅ News Schema PASSED!');
+
+        // 10. Test User & Interaction Schemas
+        console.log('📌 Testing User & Interaction Schemas...');
+        const userSchema = require('./models/user/users.model');
+        assert.ok(userSchema.path('email'), 'User schema must contain email');
+        assert.ok(userSchema.path('mobileNumber'), 'User schema must contain mobileNumber');
+
+        const likeSchema = require('./models/news/news_likes.model');
+        assert.ok(likeSchema.path('userId'), 'Like schema must contain userId');
+
+        const commentSchema = require('./models/news/news_comments.model');
+        assert.ok(commentSchema.path('comment'), 'Comment schema must contain comment');
+
+        const saveSchema = require('./models/news/news_saves.model');
+        assert.ok(saveSchema.path('newsId'), 'Save schema must contain newsId');
+        console.log('✅ User & Interaction Schemas PASSED!');
+
+        // 11. Test News Single API Controller Files
+        console.log('📌 Testing News & User Single API Files...');
+        const pubNewsSave = require('./controllers/publisher/news/save');
+        assert.strictEqual(typeof pubNewsSave.save, 'function');
+
+        const adminNewsApprove = require('./controllers/admins/news/approve');
+        assert.strictEqual(typeof adminNewsApprove.approve, 'function');
+
+        const adminNewsReject = require('./controllers/admins/news/reject');
+        assert.strictEqual(typeof adminNewsReject.reject, 'function');
+
+        const userAuthRegister = require('./controllers/user/auth/register');
+        assert.strictEqual(typeof userAuthRegister.register, 'function');
+
+        const userNewsLatest = require('./controllers/user/news/latestwithpagination');
+        assert.strictEqual(typeof userNewsLatest.latestwithpagination, 'function');
+
+        const userLike = require('./controllers/user/interaction/like/like');
+        assert.strictEqual(typeof userLike.like, 'function');
+
+        const adminDashboard = require('./controllers/admins/analytics/getdashboard');
+        assert.strictEqual(typeof adminDashboard.getdashboard, 'function');
+
+        // 12. Test E-Paper Schemas & Utility
+        console.log('📌 Testing E-Paper Schemas & Generator Utility...');
+        const epaperSchema = require('./models/epaper/epapers.model');
+        assert.ok(epaperSchema.path('publicationDateStr'), 'EPaper schema must contain publicationDateStr');
+        assert.ok(epaperSchema.path('newsIds'), 'EPaper schema must contain newsIds');
+        assert.ok(epaperSchema.path('pdfUrl'), 'EPaper schema must contain pdfUrl');
+
+        const epaperPurchaseSchema = require('./models/epaper/epaper_purchases.model');
+        assert.ok(epaperPurchaseSchema.path('epaperId'), 'EPaper purchase schema must contain epaperId');
+        assert.ok(epaperPurchaseSchema.path('amount'), 'EPaper purchase schema must contain amount');
+
+        const epaperGeneratorUtil = require('./utilities/epaperGenerator.util');
+        assert.strictEqual(typeof epaperGeneratorUtil.generateEPaperForDate, 'function');
+        console.log('✅ E-Paper Schemas & Generator Utility PASSED!');
+
+        // 13. Test E-Paper Single API Controller Files
+        console.log('📌 Testing E-Paper Single API Controller Files...');
+        const adminEPaperList = require('./controllers/admins/epaper/listwithpagination');
+        assert.strictEqual(typeof adminEPaperList.listwithpagination, 'function');
+
+        const adminEPaperUpdatePrice = require('./controllers/admins/epaper/updateprice');
+        assert.strictEqual(typeof adminEPaperUpdatePrice.updateprice, 'function');
+
+        const pubEPaperList = require('./controllers/publisher/epaper/listwithpagination');
+        assert.strictEqual(typeof pubEPaperList.listwithpagination, 'function');
+
+        const userEPaperList = require('./controllers/user/epaper/listwithpagination');
+        assert.strictEqual(typeof userEPaperList.listwithpagination, 'function');
+
+        const userEPaperDownload = require('./controllers/user/epaper/download');
+        assert.strictEqual(typeof userEPaperDownload.download, 'function');
+        console.log('✅ E-Paper Single API File Structure PASSED!');
+
         console.log('🎉 ALL ONE-FILE-ONE-API UNIT & ARCHITECTURAL VERIFICATION TESTS PASSED SUCCESSFULLY!');
         process.exit(0);
     } catch (err) {

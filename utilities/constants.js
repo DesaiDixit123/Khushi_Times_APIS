@@ -12,7 +12,17 @@ let constants = {
     package_features: 'package_features',
     publishers: 'publishers',
     packages: 'packages',
-    package_purchases: 'package_purchases'
+    package_purchases: 'package_purchases',
+    users: 'users',
+    news: 'news',
+    news_likes: 'news_likes',
+    news_comments: 'news_comments',
+    news_shares: 'news_shares',
+    news_saves: 'news_saves',
+    news_reads: 'news_reads',
+    epapers: 'epapers',
+    epaper_purchases: 'epaper_purchases',
+    epaper_downloads: 'epaper_downloads'
   },
 
 

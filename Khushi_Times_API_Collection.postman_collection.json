@@ -636,11 +636,701 @@
 					}
 				}
 			]
+		},
+		{
+			"name": "11. Publisher News Management",
+			"item": [
+				{
+					"name": "Save News (Draft or Submit)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"\",\n    \"title\": \"Breaking: Khushi Times Launches Next-Gen News Portal\",\n    \"shortDescription\": \"Khushi Times officially launches its new digital news platform.\",\n    \"categoryId\": \"<CATEGORY_OBJECT_ID>\",\n    \"languageId\": \"<LANGUAGE_OBJECT_ID>\",\n    \"contentBlocks\": [\n        {\n            \"type\": \"TEXT\",\n            \"content\": \"Welcome to Khushi Times! We bring you the latest verified news.\",\n            \"order\": 1\n        },\n        {\n            \"type\": \"IMAGE\",\n            \"mediaUrl\": \"uploads/news_sample.jpg\",\n            \"caption\": \"Launch Ceremony\",\n            \"order\": 2\n        }\n    ],\n    \"coverImage\": \"uploads/cover.jpg\",\n    \"city\": \"Ahmedabad\",\n    \"state\": \"Gujarat\",\n    \"country\": \"India\",\n    \"tags\": [\"news\", \"tech\", \"gujarat\"],\n    \"seoTitle\": \"Khushi Times Portal Launch\",\n    \"seoDescription\": \"Digital news platform launch\",\n    \"publishType\": \"PUBLISH_NOW\",\n    \"submitForReview\": true\n}"
+						},
+						"url": { "raw": "{{base_url}}/publisher/news/save", "host": ["{{base_url}}"], "path": ["publisher", "news", "save"] }
+					}
+				},
+				{
+					"name": "Get Single News Details (Publisher)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/news/getone", "host": ["{{base_url}}"], "path": ["publisher", "news", "getone"] }
+					}
+				},
+				{
+					"name": "List Publisher News (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"status\": \"all\",\n    \"search\": \"\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/news/listwithpagination", "host": ["{{base_url}}"], "path": ["publisher", "news", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List Publisher News (Without Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{}" },
+						"url": { "raw": "{{base_url}}/publisher/news/listwithoutpagination", "host": ["{{base_url}}"], "path": ["publisher", "news", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Submit Draft / Rejected News for Admin Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/news/submit", "host": ["{{base_url}}"], "path": ["publisher", "news", "submit"] }
+					}
+				},
+				{
+					"name": "Delete Draft / Rejected News",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/news/delete", "host": ["{{base_url}}"], "path": ["publisher", "news", "delete"] }
+					}
+				},
+				{
+					"name": "Publisher News Analytics",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/publisher/news/analytics", "host": ["{{base_url}}"], "path": ["publisher", "news", "analytics"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "12. Admin News Review & Publishing",
+			"item": [
+				{
+					"name": "List Submitted News for Review (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"status\": \"PENDING_REVIEW\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/news/listwithpagination", "host": ["{{base_url}}"], "path": ["admin", "news", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List Submitted News (Without Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"status\": \"PENDING_REVIEW\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/news/listwithoutpagination", "host": ["{{base_url}}"], "path": ["admin", "news", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Get News Details for Admin Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/news/getone", "host": ["{{base_url}}"], "path": ["admin", "news", "getone"] }
+					}
+				},
+				{
+					"name": "Approve & Publish News (Consumes Package Limit +1)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/news/approve", "host": ["{{base_url}}"], "path": ["admin", "news", "approve"] }
+					}
+				},
+				{
+					"name": "Reject News (Reason Required)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<NEWS_OBJECT_ID>\",\n    \"rejectionReason\": \"Content violates platform publication guidelines.\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/news/reject", "host": ["{{base_url}}"], "path": ["admin", "news", "reject"] }
+					}
+				},
+				{
+					"name": "Admin Change News Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<NEWS_OBJECT_ID>\",\n    \"status\": \"PUBLISHED\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/news/change", "host": ["{{base_url}}"], "path": ["admin", "news", "change"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "13. User App Auth & Profile",
+			"item": [
+				{
+					"name": "User Registration",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.IsSuccess && jsonData.Data && jsonData.Data.token) {",
+									"    pm.collectionVariables.set(\"user_token\", jsonData.Data.token);",
+									"    console.log(\"User Token saved:\", jsonData.Data.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Rahul Sharma\",\n    \"email\": \"rahul.user@gmail.com\",\n    \"mobileNumber\": \"9876543210\",\n    \"password\": \"123456\",\n    \"confirmPassword\": \"123456\"\n}"
+						},
+						"url": { "raw": "{{base_url}}/user/auth/register", "host": ["{{base_url}}"], "path": ["user", "auth", "register"] }
+					}
+				},
+				{
+					"name": "User Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.IsSuccess && jsonData.Data && jsonData.Data.token) {",
+									"    pm.collectionVariables.set(\"user_token\", jsonData.Data.token);",
+									"    console.log(\"User Token saved:\", jsonData.Data.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"rahul.user@gmail.com\",\n    \"password\": \"123456\"\n}"
+						},
+						"url": { "raw": "{{base_url}}/user/auth/login", "host": ["{{base_url}}"], "path": ["user", "auth", "login"] }
+					}
+				},
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{user_token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/user/auth/getprofile", "host": ["{{base_url}}"], "path": ["user", "auth", "getprofile"] }
+					}
+				},
+				{
+					"name": "Edit User Profile",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Authorization", "value": "{{user_token}}", "type": "text" }],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "fullName", "value": "Rahul V. Sharma", "type": "text" }
+							]
+						},
+						"url": { "raw": "{{base_url}}/user/auth/editprofile", "host": ["{{base_url}}"], "path": ["user", "auth", "editprofile"] }
+					}
+				},
+				{
+					"name": "Change User Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"oldPassword\": \"123456\",\n    \"newPassword\": \"newpass123\"\n}"
+						},
+						"url": { "raw": "{{base_url}}/user/auth/changepassword", "host": ["{{base_url}}"], "path": ["user", "auth", "changepassword"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "14. User News Feed & Discovery",
+			"item": [
+				{
+					"name": "Latest News Feed (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\"\n}" },
+						"url": { "raw": "{{base_url}}/user/news/latestwithpagination", "host": ["{{base_url}}"], "path": ["user", "news", "latestwithpagination"] }
+					}
+				},
+				{
+					"name": "Latest News Feed (Without Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{}" },
+						"url": { "raw": "{{base_url}}/user/news/latestwithoutpagination", "host": ["{{base_url}}"], "path": ["user", "news", "latestwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Trending News Feed (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10\n}" },
+						"url": { "raw": "{{base_url}}/user/news/trendingwithpagination", "host": ["{{base_url}}"], "path": ["user", "news", "trendingwithpagination"] }
+					}
+				},
+				{
+					"name": "Nearby Location News Feed (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"city\": \"Ahmedabad\",\n    \"state\": \"Gujarat\"\n}" },
+						"url": { "raw": "{{base_url}}/user/news/nearbywithpagination", "host": ["{{base_url}}"], "path": ["user", "news", "nearbywithpagination"] }
+					}
+				},
+				{
+					"name": "Category News Feed (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"categoryId\": \"<CATEGORY_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/news/bycategorywithpagination", "host": ["{{base_url}}"], "path": ["user", "news", "bycategorywithpagination"] }
+					}
+				},
+				{
+					"name": "Language News Feed (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"languageId\": \"<LANGUAGE_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/news/bylanguagewithpagination", "host": ["{{base_url}}"], "path": ["user", "news", "bylanguagewithpagination"] }
+					}
+				},
+				{
+					"name": "Get Single Published News Detail (Auto Read Count & Interaction Flags)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/news/getone", "host": ["{{base_url}}"], "path": ["user", "news", "getone"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "15. User Interactions",
+			"item": [
+				{
+					"name": "Like News Article",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/like/like", "host": ["{{base_url}}"], "path": ["user", "interaction", "like", "like"] }
+					}
+				},
+				{
+					"name": "Unlike News Article",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/like/unlike", "host": ["{{base_url}}"], "path": ["user", "interaction", "like", "unlike"] }
+					}
+				},
+				{
+					"name": "Add Comment on News",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\",\n    \"comment\": \"Great news update! Thanks for publishing.\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/comment/add", "host": ["{{base_url}}"], "path": ["user", "interaction", "comment", "add"] }
+					}
+				},
+				{
+					"name": "List News Comments (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\",\n    \"page\": 1,\n    \"limit\": 10\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/comment/listwithpagination", "host": ["{{base_url}}"], "path": ["user", "interaction", "comment", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List News Comments (Without Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/comment/listwithoutpagination", "host": ["{{base_url}}"], "path": ["user", "interaction", "comment", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"commentId\": \"<COMMENT_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/comment/delete", "host": ["{{base_url}}"], "path": ["user", "interaction", "comment", "delete"] }
+					}
+				},
+				{
+					"name": "Record News Share Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\",\n    \"platform\": \"whatsapp\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/share/record", "host": ["{{base_url}}"], "path": ["user", "interaction", "share", "record"] }
+					}
+				},
+				{
+					"name": "Save News Article",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/save/save", "host": ["{{base_url}}"], "path": ["user", "interaction", "save", "save"] }
+					}
+				},
+				{
+					"name": "Unsave News Article",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"newsId\": \"<NEWS_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/save/unsave", "host": ["{{base_url}}"], "path": ["user", "interaction", "save", "unsave"] }
+					}
+				},
+				{
+					"name": "List User Saved News (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10\n}" },
+						"url": { "raw": "{{base_url}}/user/interaction/save/listwithpagination", "host": ["{{base_url}}"], "path": ["user", "interaction", "save", "listwithpagination"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "16. Admin & Publisher Analytics",
+			"item": [
+				{
+					"name": "Admin Platform Dashboard Analytics",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/admin/analytics/dashboard", "host": ["{{base_url}}"], "path": ["admin", "analytics", "dashboard"] }
+					}
+				},
+				{
+					"name": "Publisher News Analytics",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/publisher/news/analytics", "host": ["{{base_url}}"], "path": ["publisher", "news", "analytics"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "17. Admin E-Paper Management",
+			"item": [
+				{
+					"name": "List E-Papers (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/epaper/listwithpagination", "host": ["{{base_url}}"], "path": ["admin", "epaper", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List E-Papers (Without Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{}" },
+						"url": { "raw": "{{base_url}}/admin/epaper/listwithoutpagination", "host": ["{{base_url}}"], "path": ["admin", "epaper", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Get E-Paper Details for Admin (With Included News & Revenue)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<EPAPER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/epaper/getone", "host": ["{{base_url}}"], "path": ["admin", "epaper", "getone"] }
+					}
+				},
+				{
+					"name": "Update E-Paper Price & Paid Flag",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<EPAPER_OBJECT_ID>\",\n    \"price\": 20,\n    \"isPaid\": true\n}" },
+						"url": { "raw": "{{base_url}}/admin/epaper/updateprice", "host": ["{{base_url}}"], "path": ["admin", "epaper", "updateprice"] }
+					}
+				},
+				{
+					"name": "Admin Change E-Paper Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<EPAPER_OBJECT_ID>\",\n    \"status\": \"PUBLISHED\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/epaper/changestatus", "host": ["{{base_url}}"], "path": ["admin", "epaper", "changestatus"] }
+					}
+				},
+				{
+					"name": "Manually Trigger / Regenerate E-Paper PDF",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"targetDate\": \"2026-08-14\",\n    \"edition\": \"Main\",\n    \"forceRegenerate\": true\n}" },
+						"url": { "raw": "{{base_url}}/admin/epaper/generate", "host": ["{{base_url}}"], "path": ["admin", "epaper", "generate"] }
+					}
+				},
+				{
+					"name": "Admin E-Paper Analytics Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/admin/epaper/analytics", "host": ["{{base_url}}"], "path": ["admin", "epaper", "analytics"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "18. Publisher E-Paper Panel",
+			"item": [
+				{
+					"name": "List E-Papers (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10\n}" },
+						"url": { "raw": "{{base_url}}/publisher/epaper/listwithpagination", "host": ["{{base_url}}"], "path": ["publisher", "epaper", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List E-Papers (Without Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{}" },
+						"url": { "raw": "{{base_url}}/publisher/epaper/listwithoutpagination", "host": ["{{base_url}}"], "path": ["publisher", "epaper", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Get E-Paper Details (With myIncludedNews)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<EPAPER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/epaper/getone", "host": ["{{base_url}}"], "path": ["publisher", "epaper", "getone"] }
+					}
+				},
+				{
+					"name": "Publisher E-Paper Inclusion Analytics",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/publisher/epaper/analytics", "host": ["{{base_url}}"], "path": ["publisher", "epaper", "analytics"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "19. User App E-Paper & Purchase",
+			"item": [
+				{
+					"name": "List Published E-Papers (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10\n}" },
+						"url": { "raw": "{{base_url}}/user/epaper/listwithpagination", "host": ["{{base_url}}"], "path": ["user", "epaper", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List Published E-Papers (Without Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{}" },
+						"url": { "raw": "{{base_url}}/user/epaper/listwithoutpagination", "host": ["{{base_url}}"], "path": ["user", "epaper", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Get E-Paper Details (With isPurchased Flag)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"epaperId\": \"<EPAPER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/epaper/getone", "host": ["{{base_url}}"], "path": ["user", "epaper", "getone"] }
+					}
+				},
+				{
+					"name": "Initiate E-Paper Purchase (Razorpay)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"epaperId\": \"<EPAPER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/epaper/purchase/initiate", "host": ["{{base_url}}"], "path": ["user", "epaper", "purchase", "initiate"] }
+					}
+				},
+				{
+					"name": "Verify E-Paper Payment & Unlock Access",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"purchaseId\": \"<EPAPER_PURCHASE_OBJECT_ID>\",\n    \"razorpayOrderId\": \"<ORDER_ID>\",\n    \"razorpayPaymentId\": \"pay_sim_12345\",\n    \"razorpaySignature\": \"simulated_signature\"\n}" },
+						"url": { "raw": "{{base_url}}/user/epaper/purchase/verify", "host": ["{{base_url}}"], "path": ["user", "epaper", "purchase", "verify"] }
+					}
+				},
+				{
+					"name": "Secure Download E-Paper PDF (Verified Purchase Required)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"epaperId\": \"<EPAPER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/user/epaper/download", "host": ["{{base_url}}"], "path": ["user", "epaper", "download"] }
+					}
+				},
+				{
+					"name": "My Purchased E-Papers (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{user_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10\n}" },
+						"url": { "raw": "{{base_url}}/user/epaper/mypurchases", "host": ["{{base_url}}"], "path": ["user", "epaper", "mypurchases"] }
+					}
+				}
+			]
 		}
 	],
 	"variable": [
 		{ "key": "base_url", "value": "http://localhost:3050", "type": "string" },
 		{ "key": "token", "value": "", "type": "string" },
-		{ "key": "publisher_token", "value": "", "type": "string" }
+		{ "key": "publisher_token", "value": "", "type": "string" },
+		{ "key": "user_token", "value": "", "type": "string" }
 	]
 }

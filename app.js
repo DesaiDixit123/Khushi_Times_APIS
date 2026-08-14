@@ -57,6 +57,9 @@ const adminpaths = [
   { pathUrl: '/publisher', routeFile: './routes/admin/publisher' },
   { pathUrl: '/package', routeFile: './routes/admin/package' },
   { pathUrl: '/purchase', routeFile: './routes/admin/purchase' },
+  { pathUrl: '/news', routeFile: './routes/admin/news' },
+  { pathUrl: '/analytics', routeFile: './routes/admin/analytics' },
+  { pathUrl: '/epaper', routeFile: './routes/admin/epaper' },
 ];
 
 adminpaths.forEach((path) => {
@@ -67,11 +70,40 @@ const publisherpaths = [
   { pathUrl: '/auth', routeFile: './routes/publisher/auth' },
   { pathUrl: '/package', routeFile: './routes/publisher/package' },
   { pathUrl: '/purchase', routeFile: './routes/publisher/purchase' },
+  { pathUrl: '/news', routeFile: './routes/publisher/news' },
+  { pathUrl: '/epaper', routeFile: './routes/publisher/epaper' },
 ];
 
 publisherpaths.forEach((path) => {
   app.use('/publisher' + path.pathUrl, require(path.routeFile));
 });
+
+const userpaths = [
+  { pathUrl: '/auth', routeFile: './routes/user/auth' },
+  { pathUrl: '/news', routeFile: './routes/user/news' },
+  { pathUrl: '/interaction', routeFile: './routes/user/interaction' },
+  { pathUrl: '/epaper', routeFile: './routes/user/epaper' },
+];
+
+userpaths.forEach((path) => {
+  app.use('/user' + path.pathUrl, require(path.routeFile));
+});
+
+try {
+  const newsScheduler = require('./utilities/newsScheduler.cron');
+  newsScheduler.job.start();
+  console.log('⏰ Scheduled News Auto-Publisher Cron Job Started!');
+} catch (e) {
+  console.error('Failed to start news scheduler cron:', e.message);
+}
+
+try {
+  const epaperScheduler = require('./utilities/epaperScheduler.cron');
+  epaperScheduler.job.start();
+  console.log('⏰ Daily Auto E-Paper Generation Cron Job Started!');
+} catch (e) {
+  console.error('Failed to start epaper scheduler cron:', e.message);
+}
 app.use(function (err, req, res, next) {
   console.error("Global Express Error Handler caught error:", err);
   if (req.xhr || (req.headers.accept && req.headers.accept.includes('json')) || req.path.startsWith('/admin') || req.path.startsWith('/user') || req.path.startsWith('/api')) {
