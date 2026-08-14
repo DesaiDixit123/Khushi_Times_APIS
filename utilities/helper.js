@@ -116,15 +116,18 @@ exports.generateotp = async (length) => {
 };
 exports.passwordDecryptor = async (passwordKeyDecrypt) => {
     try {
+        if (!passwordKeyDecrypt) return "";
         var decLayer1 = CryptoJS.TripleDES.decrypt(passwordKeyDecrypt, process.env.PASSWORD_ENCRYPTION_SECRET);
         var deciphertext1 = decLayer1.toString(CryptoJS.enc.Utf8);
+        if (!deciphertext1) return passwordKeyDecrypt;
         var decLayer2 = CryptoJS.DES.decrypt(deciphertext1, process.env.PASSWORD_ENCRYPTION_SECRET);
         var deciphertext2 = decLayer2.toString(CryptoJS.enc.Utf8);
+        if (!deciphertext2) return passwordKeyDecrypt;
         var decLayer3 = CryptoJS.AES.decrypt(deciphertext2, process.env.PASSWORD_ENCRYPTION_SECRET);
         var finalDecPassword = decLayer3.toString(CryptoJS.enc.Utf8);
-        return finalDecPassword;
+        return finalDecPassword || passwordKeyDecrypt;
     } catch (err) {
-        throw err;
+        return passwordKeyDecrypt || "";
     }
 };
 exports.passwordEncryptor = async (passwordKeyEncrypt) => {

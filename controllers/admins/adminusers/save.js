@@ -59,10 +59,11 @@ exports.saveadminuser = async (req, res) => {
                         if (mobile && mobile.trim() != '' && mobile != null && mobile != undefined && ((country_code != '+91' && mobile.length >= 7) || (country_code == '+91' && mobile.length == 10))) {
                             if (email && email.trim() != '' && email != null && email != undefined && /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email)) {
                                 if (login_username && login_username.trim() != '' && login_username != null && login_username != undefined) {
-                                    if (login_password && login_password.trim() != '' && login_password != null && login_password != undefined) {
-                                        let enPass = await helper.passwordEncryptor(login_password);
-                                        country_wise_contact = (country_wise_contact) ? JSON.parse(country_wise_contact) : {};
-                                        if (adminuserid && adminuserid != null && adminuserid != undefined && adminuserid.trim() != '' && mongoose.Types.ObjectId.isValid(adminuserid)) {
+                                    let isUpdating = (adminuserid && adminuserid != null && adminuserid != undefined && adminuserid.trim() != '' && mongoose.Types.ObjectId.isValid(adminuserid));
+                                    if (isUpdating || (login_password && login_password.trim() != '')) {
+                                        let enPass = (login_password && login_password.trim() != '') ? await helper.passwordEncryptor(login_password) : null;
+                                        country_wise_contact = (country_wise_contact) ? (typeof country_wise_contact === 'string' ? JSON.parse(country_wise_contact) : country_wise_contact) : {};
+                                        if (isUpdating) {
                                             // ✅ CHECK PERMISSION FOR UPDATE
                                             let havepermission = false;
                                             
@@ -160,7 +161,7 @@ exports.saveadminuser = async (req, res) => {
                                                                                 email: email,
                                                                                 roleid: new mongoose.Types.ObjectId(roleid),
                                                                                 login_username: login_username,
-                                                                                login_password: enPass,
+                                                                                login_password: enPass || mainadmindata.login_password,
                                                                                 channelID: mobile.toString() + '_' + adminuserid.toString().toUpperCase(),
                                                                                 updatedAtTimestamp: Date.now(),
                                                                                 updatedBy: new mongoose.Types.ObjectId(req.token.adminId),
@@ -190,7 +191,7 @@ exports.saveadminuser = async (req, res) => {
                                                                     email: email,
                                                                     roleid: new mongoose.Types.ObjectId(roleid),
                                                                     login_username: login_username,
-                                                                    login_password: enPass,
+                                                                    login_password: enPass || mainadmindata.login_password,
                                                                     channelID: mobile.toString() + '_' + adminuserid.toString().toUpperCase(),
                                                                     updatedAtTimestamp: Date.now(),
                                                                     updatedBy: new mongoose.Types.ObjectId(req.token.adminId),
