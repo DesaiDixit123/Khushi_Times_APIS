@@ -40,8 +40,8 @@ const mongooseOptions = {
   family: 4,
   readPreference: 'primary',
   retryWrites: true,
-  tls: process.env.MONGO_TLS === 'true',
-  tlsAllowInvalidCertificates: false,
+  tls: process.env.MONGO_TLS ? process.env.MONGO_TLS === 'true' : true,
+  tlsAllowInvalidCertificates: true,
 };
 
 mongoose.set('runValidators', true);
