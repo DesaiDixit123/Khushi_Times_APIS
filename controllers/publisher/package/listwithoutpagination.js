@@ -23,10 +23,19 @@ exports.listwithoutpagination = async (req, res) => {
         const PackageModel = primary.model(constants.MODELS.packages, packageModel);
 
         const list = await PackageModel.find({ status: 'ACTIVE' })
-            .sort({ displayOrder: 1, createdAtTimestamp: -1 })
             .populate([
                 { path: 'features', model: primary.model(constants.MODELS.package_features, require('../../../models/masters/package_features.model')), select: 'name description' }
             ]).lean();
+
+        const durationOrder = { 'DAILY': 1, 'WEEKLY': 2, 'MONTHLY': 3, 'YEARLY': 4 };
+        list.sort((a, b) => {
+            const durA = durationOrder[(a.durationType || '').toUpperCase()] || 99;
+            const durB = durationOrder[(b.durationType || '').toUpperCase()] || 99;
+            if (durA !== durB) return durA - durB;
+            const priceA = a.finalPrice ?? a.price ?? 0;
+            const priceB = b.finalPrice ?? b.price ?? 0;
+            return priceA - priceB;
+        });
 
         return responseManager.onSuccess('Available active packages fetched successfully', list, res);
     } catch (error) {

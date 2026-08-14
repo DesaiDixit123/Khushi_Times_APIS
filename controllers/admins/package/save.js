@@ -29,7 +29,9 @@ exports.save = async (req, res) => {
         let {
             id, packageName, shortDescription, description,
             durationType, durationValue, price, discount,
-            newsPublishLimit, isUnlimited, features, status,
+            newsPublishLimit, isUnlimited,
+            epaperPublishLimit, isUnlimitedEpapers,
+            features, status,
             isRecommended, isPopular, displayOrder
         } = req.body;
 
@@ -38,8 +40,8 @@ exports.save = async (req, res) => {
             return responseManager.badrequest({ message: 'Package Name is required (2 to 100 characters)' }, res);
         }
 
-        if (!durationType || !['WEEKLY', 'MONTHLY', 'YEARLY'].includes(durationType.toUpperCase())) {
-            return responseManager.badrequest({ message: 'Valid durationType (WEEKLY, MONTHLY, YEARLY) is required' }, res);
+        if (!durationType || !['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'].includes(durationType.toUpperCase())) {
+            return responseManager.badrequest({ message: 'Valid durationType (DAILY, WEEKLY, MONTHLY, YEARLY) is required' }, res);
         }
 
         const durVal = parseInt(durationValue);
@@ -61,9 +63,9 @@ exports.save = async (req, res) => {
 
         const unlimited = isUnlimited === true || isUnlimited === 'true';
         let limitVal = parseInt(newsPublishLimit) || 0;
-        if (!unlimited && limitVal < 1) {
-            return responseManager.badrequest({ message: 'newsPublishLimit must be at least 1 unless isUnlimited is true' }, res);
-        }
+
+        const unlimitedEp = isUnlimitedEpapers === true || isUnlimitedEpapers === 'true';
+        let epaperVal = parseInt(epaperPublishLimit) || 0;
 
         const featureIds = parseArray(features).filter(fId => mongoose.Types.ObjectId.isValid(fId)).map(fId => new mongoose.Types.ObjectId(fId));
 
@@ -98,6 +100,8 @@ exports.save = async (req, res) => {
                 finalPrice: calculatedFinalPrice,
                 newsPublishLimit: unlimited ? 0 : limitVal,
                 isUnlimited: unlimited,
+                epaperPublishLimit: unlimitedEp ? 0 : epaperVal,
+                isUnlimitedEpapers: unlimitedEp,
                 features: featureIds,
                 status: status && ['ACTIVE', 'INACTIVE'].includes(status.toUpperCase()) ? status.toUpperCase() : existingPkg.status,
                 isRecommended: isRecommended === true || isRecommended === 'true',
@@ -121,6 +125,8 @@ exports.save = async (req, res) => {
                 finalPrice: calculatedFinalPrice,
                 newsPublishLimit: unlimited ? 0 : limitVal,
                 isUnlimited: unlimited,
+                epaperPublishLimit: unlimitedEp ? 0 : epaperVal,
+                isUnlimitedEpapers: unlimitedEp,
                 features: featureIds,
                 status: status && ['ACTIVE', 'INACTIVE'].includes(status.toUpperCase()) ? status.toUpperCase() : 'ACTIVE',
                 isRecommended: isRecommended === true || isRecommended === 'true',

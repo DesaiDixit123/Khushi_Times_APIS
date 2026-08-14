@@ -23,7 +23,7 @@ exports.listwithpagination = async (req, res) => {
             query.packageName = { $regex: search.trim(), $options: 'i' };
         }
 
-        if (durationType && ['WEEKLY', 'MONTHLY', 'YEARLY'].includes(durationType.toUpperCase())) {
+        if (durationType && ['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'].includes(durationType.toUpperCase())) {
             query.durationType = durationType.toUpperCase();
         }
 
@@ -49,7 +49,7 @@ exports.listwithpagination = async (req, res) => {
         const options = {
             page,
             limit,
-            sort: { displayOrder: 1, createdAtTimestamp: -1 },
+            sort: { finalPrice: 1, createdAtTimestamp: -1 },
             populate: [
                 { path: 'features', model: primary.model(constants.MODELS.package_features, require('../../../models/masters/package_features.model')), select: 'name description' }
             ],

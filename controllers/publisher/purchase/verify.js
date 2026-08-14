@@ -59,9 +59,11 @@ exports.verify = async (req, res) => {
         const startDate = new Date();
         let endDate = moment(startDate);
 
-        if (purchase.durationType === 'WEEKLY') endDate = endDate.add(purchase.durationValue, 'weeks');
-        else if (purchase.durationType === 'MONTHLY') endDate = endDate.add(purchase.durationValue, 'months');
-        else if (purchase.durationType === 'YEARLY') endDate = endDate.add(purchase.durationValue, 'years');
+        const val = purchase.durationValue || 1;
+        if (purchase.durationType === 'DAILY') endDate = endDate.add(val * 1, 'days');
+        else if (purchase.durationType === 'WEEKLY') endDate = endDate.add(val * 7, 'days');
+        else if (purchase.durationType === 'MONTHLY') endDate = endDate.add(val * 30, 'days');
+        else if (purchase.durationType === 'YEARLY') endDate = endDate.add(val * 365, 'days');
 
         const activatedPurchase = await PurchaseModel.findByIdAndUpdate(purchase._id, {
             razorpayPaymentId: razorpayPaymentId || `pay_sim_${Date.now()}`,

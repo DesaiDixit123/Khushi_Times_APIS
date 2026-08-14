@@ -20,7 +20,7 @@ const schema = new mongoose.Schema({
 
     durationType: {
         type: String,
-        enum: ['WEEKLY', 'MONTHLY', 'YEARLY'],
+        enum: ['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'],
         required: true
     },
     durationValue: {
@@ -51,6 +51,15 @@ const schema = new mongoose.Schema({
         default: 0
     },
     isUnlimited: {
+        type: Boolean,
+        default: false
+    },
+
+    epaperPublishLimit: {
+        type: Number,
+        default: 0
+    },
+    isUnlimitedEpapers: {
         type: Boolean,
         default: false
     },

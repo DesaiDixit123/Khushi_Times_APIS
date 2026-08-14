@@ -10,6 +10,7 @@ const listWithoutPaginatedCtrl = require('../../controllers/admins/publisher/lis
 const approveCtrl = require('../../controllers/admins/publisher/approve');
 const rejectCtrl = require('../../controllers/admins/publisher/reject');
 const changeStatusCtrl = require('../../controllers/admins/publisher/changestatus');
+const deleteCtrl = require('../../controllers/admins/publisher/delete');
 
 router.post('/save', helper.authenticateToken, multer.memoryUpload.single('publisherLogo'), saveCtrl.save);
 router.post('/getone', helper.authenticateToken, getoneCtrl.getone);
@@ -18,5 +19,6 @@ router.post('/listwithoutpagination', helper.authenticateToken, listWithoutPagin
 router.post('/approve', helper.authenticateToken, approveCtrl.approve);
 router.post('/reject', helper.authenticateToken, rejectCtrl.reject);
 router.post('/change', helper.authenticateToken, changeStatusCtrl.changestatus);
+router.post('/delete', helper.authenticateToken, deleteCtrl.delete);
 
 module.exports = router;
