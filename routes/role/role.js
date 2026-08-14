@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const helper = require('../../utilities/helper');
+const saveroleCtrl = require('../../controllers/role/save');
+const rolelistCtrl = require('../../controllers/role/list');
+const getoneroleCtrl = require('../../controllers/role/getone');
+const getpermissionCtrl = require('../../controllers/role/getpermission');
+const changeroleStatus = require('../../controllers/role/change');
+const removeroleCtrl = require('../../controllers/role/remove');
+router.post('/save', helper.authenticateToken, saveroleCtrl.saveroles);
+router.post('/', helper.authenticateToken, rolelistCtrl.withOutPagination);
+router.post('/list', helper.authenticateToken, rolelistCtrl.withPagination);
+router.post('/getone', helper.authenticateToken, getoneroleCtrl.getoneroles);
+router.post('/change', helper.authenticateToken, changeroleStatus.changeroleStatus);
+router.post('/remove', helper.authenticateToken, removeroleCtrl.removeroles);
+router.get('/getpermission', helper.authenticateToken, getpermissionCtrl.getpermission);
+module.exports = router;

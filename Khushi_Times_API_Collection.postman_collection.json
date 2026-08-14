@@ -1,0 +1,799 @@
+{
+	"info": {
+		"_postman_id": "a9d701e8-78c2-40a1-a4b5-827d0a2026ff",
+		"name": "Khushi Times APIs",
+		"description": "Complete Postman collection for Khushi Times Admin, User, Role, and Location APIs.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Auth & Admin Login",
+			"item": [
+				{
+					"name": "Admin Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.IsSuccess && jsonData.Data && jsonData.Data.accesstoken) {",
+									"    pm.collectionVariables.set(\"token\", jsonData.Data.accesstoken);",
+									"    console.log(\"Token saved successfully:\", jsonData.Data.accesstoken);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"Khushi_Times\",\n    \"password\": \"khushitimes\",\n    \"fcm_token\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"login"
+							]
+						},
+						"description": "Authenticates admin user and saves accesstoken automatically to {{token}} collection variable."
+					},
+					"response": []
+				},
+				{
+					"name": "Forgot Password - Send OTP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"khushitimes@gmail.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/forgetpassword",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"forgetpassword"
+							]
+						},
+						"description": "Sends OTP to admin email for forgot password reset."
+					},
+					"response": []
+				},
+				{
+					"name": "Verify OTP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"khushitimes@gmail.com\",\n    \"otp\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/verifyotp",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"verifyotp"
+							]
+						},
+						"description": "Verifies 6-digit OTP sent to admin email."
+					},
+					"response": []
+				},
+				{
+					"name": "Set Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"khushitimes@gmail.com\",\n    \"password\": \"khushitimes\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/setpassword",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"setpassword"
+							]
+						},
+						"description": "Sets new password after email verification."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Admin Users Management",
+			"item": [
+				{
+					"name": "Save / Create Admin User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "adminuserid",
+									"value": "",
+									"description": "Pass ObjectId if updating existing user",
+									"type": "text"
+								},
+								{
+									"key": "roleid",
+									"value": "6a7e9a5e79d76954d6b36115",
+									"description": "Super Admin role ObjectId",
+									"type": "text"
+								},
+								{
+									"key": "name",
+									"value": "Sub Admin",
+									"type": "text"
+								},
+								{
+									"key": "country_code",
+									"value": "+91",
+									"type": "text"
+								},
+								{
+									"key": "mobile",
+									"value": "9876543210",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "subadmin@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "login_username",
+									"value": "SubAdmin",
+									"type": "text"
+								},
+								{
+									"key": "login_password",
+									"value": "123456",
+									"type": "text"
+								},
+								{
+									"key": "profile",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/user/save",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"save"
+							]
+						},
+						"description": "Creates a new sub-admin user or updates an existing one."
+					},
+					"response": []
+				},
+				{
+					"name": "List Admin Users (No Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"search\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/user/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								""
+							]
+						},
+						"description": "Fetches list of active admin users without pagination."
+					},
+					"response": []
+				},
+				{
+					"name": "List Admin Users (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\",\n    \"status\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/user/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"list"
+							]
+						},
+						"description": "Fetches paginated list of admin users with optional search and status filter."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Admin User Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"adminuserid\": \"6a7e9a5e79d76954d6b36115\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/user/getone",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"getone"
+							]
+						},
+						"description": "Fetches detailed information for a specific admin user."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Admin User Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"adminuserid\": \"6a7e9a5e79d76954d6b36115\",\n    \"status\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/user/change",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"change"
+							]
+						},
+						"description": "Toggles active/inactive status for an admin user."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Profile Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/user/getprofile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"getprofile"
+							]
+						},
+						"description": "Retrieves current logged-in admin user's profile details."
+					},
+					"response": []
+				},
+				{
+					"name": "Edit My Profile Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Khushi Times Admin",
+									"type": "text"
+								},
+								{
+									"key": "country_code",
+									"value": "+91",
+									"type": "text"
+								},
+								{
+									"key": "mobile",
+									"value": "9737080195",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "khushitimes@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "oldPassword",
+									"value": "khushitimes",
+									"type": "text"
+								},
+								{
+									"key": "newPassword",
+									"value": "khushitimes",
+									"type": "text"
+								},
+								{
+									"key": "profile",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/user/editprofile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"editprofile"
+							]
+						},
+						"description": "Updates current logged-in admin user's profile details and password."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Role & Permissions Management",
+			"item": [
+				{
+					"name": "Save / Create Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"roleid\": \"\",\n    \"name\": \"Super Admin\",\n    \"permissions\": [\n        {\n            \"displayname\": \"Admins\",\n            \"collectionName\": \"admins\",\n            \"insert\": true,\n            \"update\": true,\n            \"delete\": true,\n            \"view\": true\n        },\n        {\n            \"displayname\": \"Role & Permissions\",\n            \"collectionName\": \"roles\",\n            \"insert\": true,\n            \"update\": true,\n            \"delete\": true,\n            \"view\": true\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/role/save",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"role",
+								"save"
+							]
+						},
+						"description": "Creates a new role with permissions or updates an existing role."
+					},
+					"response": []
+				},
+				{
+					"name": "List Roles (No Pagination)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"search\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/role/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"role",
+								""
+							]
+						},
+						"description": "Fetches all active roles without pagination."
+					},
+					"response": []
+				},
+				{
+					"name": "List Roles (Paginated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\",\n    \"status\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/role/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"role",
+								"list"
+							]
+						},
+						"description": "Fetches paginated list of roles with search and status filter."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Role Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"roleid\": \"6a7e9a5e79d76954d6b36115\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/role/getone",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"role",
+								"getone"
+							]
+						},
+						"description": "Fetches single role details by roleid."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Role Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"roleid\": \"6a7e9a5e79d76954d6b36115\",\n    \"status\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/role/change",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"role",
+								"change"
+							]
+						},
+						"description": "Activates or deactivates a role."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete / Remove Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"roleid\": \"6a7e9a5e79d76954d6b36115\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/role/remove",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"role",
+								"remove"
+							]
+						},
+						"description": "Removes a role from the system."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Role Permissions List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/role/getpermission",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"role",
+								"getpermission"
+							]
+						},
+						"description": "Fetches all system permissions available for role assignment."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Location Services",
+			"item": [
+				{
+					"name": "Get Countries List",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/location/countries",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"location",
+								"countries"
+							]
+						},
+						"description": "Retrieves formatted list of all countries."
+					},
+					"response": []
+				},
+				{
+					"name": "Get States by Country",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"country_code\": \"IN\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/location/states",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"location",
+								"states"
+							]
+						},
+						"description": "Retrieves states for a given country_code (e.g. IN)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cities by State",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"country_code\": \"IN\",\n    \"state_code\": \"GJ\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/location/cities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"location",
+								"cities"
+							]
+						},
+						"description": "Retrieves cities for a given country_code and state_code (e.g. IN, GJ)."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3050",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
