@@ -9,6 +9,9 @@ let mongoose = require("mongoose");
 const CronJob = require('cron').CronJob;
 var axios = require('axios');
 var app = express();
+
+app.use(cors())
+
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 app.use(logger('dev'));
@@ -29,7 +32,6 @@ app.use('/uploads', (req, res, next) => {
   }
 });
 app.use('/uploads', express.static(LocalUploader.getResolvedDir()));
-app.use(cors());
 const mongooseOptions = {
   bufferCommands: false,
   serverSelectionTimeoutMS: 15000,
