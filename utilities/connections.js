@@ -8,7 +8,7 @@ let mongoDB = mongoose.createConnection(process.env.MONGO_URI, {
     serverSelectionTimeoutMS: 15000, 
     heartbeatFrequencyMS: 10000,     
     family: 4,                       
-    tls: true,                       
+    tls: process.env.MONGO_TLS === 'true',                       
     tlsAllowInvalidCertificates: false,
     retryWrites: true,
 });

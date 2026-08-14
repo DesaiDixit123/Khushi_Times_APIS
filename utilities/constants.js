@@ -3,7 +3,16 @@ let constants = {
   MODELS: {
     admins: 'admins',
     roles: 'roles',
-   
+    publisher_types: 'publisher_types',
+    organization_types: 'organization_types',
+    languages: 'languages',
+    news_categories: 'news_categories',
+    coverage_types: 'coverage_types',
+    designations: 'designations',
+    package_features: 'package_features',
+    publishers: 'publishers',
+    packages: 'packages',
+    package_purchases: 'package_purchases'
   },
 
 

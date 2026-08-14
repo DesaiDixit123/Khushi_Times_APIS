@@ -1,13 +1,13 @@
 {
 	"info": {
 		"_postman_id": "a9d701e8-78c2-40a1-a4b5-827d0a2026ff",
-		"name": "Khushi Times APIs",
-		"description": "Complete Postman collection for Khushi Times Admin, User, Role, and Location APIs.",
+		"name": "Khushi Times APIs - Complete Collection",
+		"description": "Complete Postman collection for all Khushi Times Admin, Publisher, Package, Purchase, Masters, Location, and Role APIs structured strictly with ONE FILE = ONE API routes.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "1. Auth & Admin Login",
+			"name": "1. Admin Auth & Login",
 			"item": [
 				{
 					"name": "Admin Login",
@@ -19,7 +19,7 @@
 									"var jsonData = pm.response.json();",
 									"if (jsonData.IsSuccess && jsonData.Data && jsonData.Data.accesstoken) {",
 									"    pm.collectionVariables.set(\"token\", jsonData.Data.accesstoken);",
-									"    console.log(\"Token saved successfully:\", jsonData.Data.accesstoken);",
+									"    console.log(\"Admin Token saved:\", jsonData.Data.accesstoken);",
 									"}"
 								],
 								"type": "text/javascript"
@@ -28,117 +28,40 @@
 					],
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"username\": \"Khushi_Times\",\n    \"password\": \"khushitimes\",\n    \"fcm_token\": \"\"\n}"
 						},
-						"url": {
-							"raw": "{{base_url}}/admin/login",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"login"
-							]
-						},
-						"description": "Authenticates admin user and saves accesstoken automatically to {{token}} collection variable."
-					},
-					"response": []
+						"url": { "raw": "{{base_url}}/admin/login", "host": ["{{base_url}}"], "path": ["admin", "login"] }
+					}
 				},
 				{
 					"name": "Forgot Password - Send OTP",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\": \"khushitimes@gmail.com\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/forgetpassword",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"forgetpassword"
-							]
-						},
-						"description": "Sends OTP to admin email for forgot password reset."
-					},
-					"response": []
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"email\": \"khushitimes@gmail.com\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/forgetpassword", "host": ["{{base_url}}"], "path": ["admin", "forgetpassword"] }
+					}
 				},
 				{
 					"name": "Verify OTP",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\": \"khushitimes@gmail.com\",\n    \"otp\": \"123456\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/verifyotp",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"verifyotp"
-							]
-						},
-						"description": "Verifies 6-digit OTP sent to admin email."
-					},
-					"response": []
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"email\": \"khushitimes@gmail.com\",\n    \"otp\": \"123456\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/verifyotp", "host": ["{{base_url}}"], "path": ["admin", "verifyotp"] }
+					}
 				},
 				{
 					"name": "Set Password",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\": \"khushitimes@gmail.com\",\n    \"password\": \"khushitimes\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/setpassword",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"setpassword"
-							]
-						},
-						"description": "Sets new password after email verification."
-					},
-					"response": []
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"email\": \"khushitimes@gmail.com\",\n    \"password\": \"khushitimes\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/setpassword", "host": ["{{base_url}}"], "path": ["admin", "setpassword"] }
+					}
 				}
 			]
 		},
@@ -149,651 +72,575 @@
 					"name": "Save / Create Admin User",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							}
-						],
+						"header": [{ "key": "Authorization", "value": "{{token}}", "type": "text" }],
 						"body": {
 							"mode": "formdata",
 							"formdata": [
-								{
-									"key": "adminuserid",
-									"value": "",
-									"description": "Pass ObjectId if updating existing user",
-									"type": "text"
-								},
-								{
-									"key": "roleid",
-									"value": "6a7e9a5e79d76954d6b36115",
-									"description": "Super Admin role ObjectId",
-									"type": "text"
-								},
-								{
-									"key": "name",
-									"value": "Sub Admin",
-									"type": "text"
-								},
-								{
-									"key": "country_code",
-									"value": "+91",
-									"type": "text"
-								},
-								{
-									"key": "mobile",
-									"value": "9876543210",
-									"type": "text"
-								},
-								{
-									"key": "email",
-									"value": "subadmin@gmail.com",
-									"type": "text"
-								},
-								{
-									"key": "login_username",
-									"value": "SubAdmin",
-									"type": "text"
-								},
-								{
-									"key": "login_password",
-									"value": "123456",
-									"type": "text"
-								},
-								{
-									"key": "profile",
-									"type": "file",
-									"src": []
-								}
+								{ "key": "adminuserid", "value": "", "type": "text" },
+								{ "key": "roleid", "value": "<ROLE_OBJECT_ID>", "type": "text" },
+								{ "key": "name", "value": "Sub Admin", "type": "text" },
+								{ "key": "country_code", "value": "+91", "type": "text" },
+								{ "key": "mobile", "value": "9876543210", "type": "text" },
+								{ "key": "email", "value": "subadmin@gmail.com", "type": "text" },
+								{ "key": "login_username", "value": "SubAdmin", "type": "text" },
+								{ "key": "login_password", "value": "123456", "type": "text" }
 							]
 						},
-						"url": {
-							"raw": "{{base_url}}/admin/user/save",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"user",
-								"save"
-							]
-						},
-						"description": "Creates a new sub-admin user or updates an existing one."
-					},
-					"response": []
-				},
-				{
-					"name": "List Admin Users (No Pagination)",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"search\": \"\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/user/",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"user",
-								""
-							]
-						},
-						"description": "Fetches list of active admin users without pagination."
-					},
-					"response": []
+						"url": { "raw": "{{base_url}}/admin/user/save", "host": ["{{base_url}}"], "path": ["admin", "user", "save"] }
+					}
 				},
 				{
 					"name": "List Admin Users (Paginated)",
 					"request": {
 						"method": "POST",
 						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\",\n    \"status\": true\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/user/list",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"user",
-								"list"
-							]
-						},
-						"description": "Fetches paginated list of admin users with optional search and status filter."
-					},
-					"response": []
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\",\n    \"status\": true\n}" },
+						"url": { "raw": "{{base_url}}/admin/user/list", "host": ["{{base_url}}"], "path": ["admin", "user", "list"] }
+					}
 				},
 				{
-					"name": "Get Single Admin User Details",
+					"name": "Get Single Admin User",
 					"request": {
 						"method": "POST",
 						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"adminuserid\": \"6a7e9a5e79d76954d6b36115\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/user/getone",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"user",
-								"getone"
-							]
-						},
-						"description": "Fetches detailed information for a specific admin user."
-					},
-					"response": []
+						"body": { "mode": "raw", "raw": "{\n    \"adminuserid\": \"<ADMIN_USER_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/user/getone", "host": ["{{base_url}}"], "path": ["admin", "user", "getone"] }
+					}
 				},
 				{
 					"name": "Change Admin User Status",
 					"request": {
 						"method": "POST",
 						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"adminuserid\": \"6a7e9a5e79d76954d6b36115\",\n    \"status\": true\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/user/change",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"user",
-								"change"
-							]
-						},
-						"description": "Toggles active/inactive status for an admin user."
-					},
-					"response": []
-				},
-				{
-					"name": "Get My Profile Details",
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/admin/user/getprofile",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"user",
-								"getprofile"
-							]
-						},
-						"description": "Retrieves current logged-in admin user's profile details."
-					},
-					"response": []
-				},
-				{
-					"name": "Edit My Profile Details",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "formdata",
-							"formdata": [
-								{
-									"key": "name",
-									"value": "Khushi Times Admin",
-									"type": "text"
-								},
-								{
-									"key": "country_code",
-									"value": "+91",
-									"type": "text"
-								},
-								{
-									"key": "mobile",
-									"value": "9737080195",
-									"type": "text"
-								},
-								{
-									"key": "email",
-									"value": "khushitimes@gmail.com",
-									"type": "text"
-								},
-								{
-									"key": "oldPassword",
-									"value": "khushitimes",
-									"type": "text"
-								},
-								{
-									"key": "newPassword",
-									"value": "khushitimes",
-									"type": "text"
-								},
-								{
-									"key": "profile",
-									"type": "file",
-									"src": []
-								}
-							]
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/user/editprofile",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"user",
-								"editprofile"
-							]
-						},
-						"description": "Updates current logged-in admin user's profile details and password."
-					},
-					"response": []
+						"body": { "mode": "raw", "raw": "{\n    \"adminuserid\": \"<ADMIN_USER_ID>\",\n    \"status\": true\n}" },
+						"url": { "raw": "{{base_url}}/admin/user/change", "host": ["{{base_url}}"], "path": ["admin", "user", "change"] }
+					}
 				}
 			]
 		},
 		{
-			"name": "3. Role & Permissions Management",
-			"item": [
-				{
-					"name": "Save / Create Role",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"roleid\": \"\",\n    \"name\": \"Super Admin\",\n    \"permissions\": [\n        {\n            \"displayname\": \"Admins\",\n            \"collectionName\": \"admins\",\n            \"insert\": true,\n            \"update\": true,\n            \"delete\": true,\n            \"view\": true\n        },\n        {\n            \"displayname\": \"Role & Permissions\",\n            \"collectionName\": \"roles\",\n            \"insert\": true,\n            \"update\": true,\n            \"delete\": true,\n            \"view\": true\n        }\n    ]\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/role/save",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"role",
-								"save"
-							]
-						},
-						"description": "Creates a new role with permissions or updates an existing role."
-					},
-					"response": []
-				},
-				{
-					"name": "List Roles (No Pagination)",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"search\": \"\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/role/",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"role",
-								""
-							]
-						},
-						"description": "Fetches all active roles without pagination."
-					},
-					"response": []
-				},
-				{
-					"name": "List Roles (Paginated)",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\",\n    \"status\": true\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/role/list",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"role",
-								"list"
-							]
-						},
-						"description": "Fetches paginated list of roles with search and status filter."
-					},
-					"response": []
-				},
-				{
-					"name": "Get Single Role Details",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"roleid\": \"6a7e9a5e79d76954d6b36115\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/role/getone",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"role",
-								"getone"
-							]
-						},
-						"description": "Fetches single role details by roleid."
-					},
-					"response": []
-				},
-				{
-					"name": "Change Role Status",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"roleid\": \"6a7e9a5e79d76954d6b36115\",\n    \"status\": true\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/role/change",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"role",
-								"change"
-							]
-						},
-						"description": "Activates or deactivates a role."
-					},
-					"response": []
-				},
-				{
-					"name": "Delete / Remove Role",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"roleid\": \"6a7e9a5e79d76954d6b36115\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/role/remove",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"role",
-								"remove"
-							]
-						},
-						"description": "Removes a role from the system."
-					},
-					"response": []
-				},
-				{
-					"name": "Get Role Permissions List",
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "{{token}}",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/admin/role/getpermission",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"role",
-								"getpermission"
-							]
-						},
-						"description": "Fetches all system permissions available for role assignment."
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "4. Location Services",
+			"name": "3. Location Services",
 			"item": [
 				{
 					"name": "Get Countries List",
 					"request": {
 						"method": "POST",
 						"header": [],
-						"url": {
-							"raw": "{{base_url}}/admin/location/countries",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"location",
-								"countries"
-							]
-						},
-						"description": "Retrieves formatted list of all countries."
-					},
-					"response": []
+						"url": { "raw": "{{base_url}}/admin/location/countries", "host": ["{{base_url}}"], "path": ["admin", "location", "countries"] }
+					}
 				},
 				{
 					"name": "Get States by Country",
 					"request": {
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"country_code\": \"IN\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/admin/location/states",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"location",
-								"states"
-							]
-						},
-						"description": "Retrieves states for a given country_code (e.g. IN)."
-					},
-					"response": []
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"country_code\": \"IN\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/location/states", "host": ["{{base_url}}"], "path": ["admin", "location", "states"] }
+					}
 				},
 				{
 					"name": "Get Cities by State",
 					"request": {
 						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"country_code\": \"IN\",\n    \"state_code\": \"GJ\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/location/cities", "host": ["{{base_url}}"], "path": ["admin", "location", "cities"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Admin Masters Management",
+			"item": [
+				{
+					"name": "Save / Create Master (e.g. Publisher Types)",
+					"request": {
+						"method": "POST",
 						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"name\": \"Individual Journalist\",\n    \"description\": \"Independent press reporting\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/master/publisher-types/save", "host": ["{{base_url}}"], "path": ["admin", "master", "publisher-types", "save"] }
+					}
+				},
+				{
+					"name": "Get Single Master Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<MASTER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/master/publisher-types/getone", "host": ["{{base_url}}"], "path": ["admin", "master", "publisher-types", "getone"] }
+					}
+				},
+				{
+					"name": "List Masters With Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": \"\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/master/publisher-types/listwithpagination", "host": ["{{base_url}}"], "path": ["admin", "master", "publisher-types", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List Active Masters Without Pagination (Dropdowns)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": { "raw": "{{base_url}}/admin/master/publisher-types/active", "host": ["{{base_url}}"], "path": ["admin", "master", "publisher-types", "active"] }
+					}
+				},
+				{
+					"name": "Change Master Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<MASTER_OBJECT_ID>\",\n    \"status\": true\n}" },
+						"url": { "raw": "{{base_url}}/admin/master/publisher-types/change", "host": ["{{base_url}}"], "path": ["admin", "master", "publisher-types", "change"] }
+					}
+				},
+				{
+					"name": "Delete Master Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<MASTER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/master/publisher-types/delete", "host": ["{{base_url}}"], "path": ["admin", "master", "publisher-types", "delete"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Admin Publisher Management",
+			"item": [
+				{
+					"name": "Admin Save / Create Publisher (Direct APPROVED)",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Authorization", "value": "{{token}}", "type": "text" }],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "fullName", "value": "Rajesh Admin Created", "type": "text" },
+								{ "key": "email", "value": "rajesh.admin@news.com", "type": "text" },
+								{ "key": "mobileNumber", "value": "9876543299", "type": "text" },
+								{ "key": "publicationName", "value": "Express Times", "type": "text" },
+								{ "key": "publisherType", "value": "<PUBLISHER_TYPE_ID>", "type": "text" },
+								{ "key": "organizationType", "value": "<ORG_TYPE_ID>", "type": "text" },
+								{ "key": "address", "value": "Admin Complex", "type": "text" },
+								{ "key": "pincode", "value": "380001", "type": "text" },
+								{ "key": "authorizedPersonName", "value": "Rajesh Manager", "type": "text" },
+								{ "key": "designation", "value": "<DESIGNATION_ID>", "type": "text" },
+								{ "key": "authorizedMobile", "value": "9876543299", "type": "text" },
+								{ "key": "authorizedEmail", "value": "rajesh.admin@news.com", "type": "text" }
+							]
+						},
+						"url": { "raw": "{{base_url}}/admin/publisher/save", "host": ["{{base_url}}"], "path": ["admin", "publisher", "save"] }
+					}
+				},
+				{
+					"name": "Get Single Publisher Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"publisherId\": \"<PUBLISHER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/publisher/getone", "host": ["{{base_url}}"], "path": ["admin", "publisher", "getone"] }
+					}
+				},
+				{
+					"name": "List Publishers With Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"status\": \"PENDING\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/publisher/listwithpagination", "host": ["{{base_url}}"], "path": ["admin", "publisher", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List Publishers Without Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"status\": \"APPROVED\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/publisher/listwithoutpagination", "host": ["{{base_url}}"], "path": ["admin", "publisher", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Approve Application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"publisherId\": \"<PUBLISHER_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/publisher/approve", "host": ["{{base_url}}"], "path": ["admin", "publisher", "approve"] }
+					}
+				},
+				{
+					"name": "Reject Application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"publisherId\": \"<PUBLISHER_OBJECT_ID>\",\n    \"rejectionReason\": \"Incomplete press address and invalid contact details.\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/publisher/reject", "host": ["{{base_url}}"], "path": ["admin", "publisher", "reject"] }
+					}
+				},
+				{
+					"name": "Change Publisher Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"publisherId\": \"<PUBLISHER_OBJECT_ID>\",\n    \"status\": \"APPROVED\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/publisher/change", "host": ["{{base_url}}"], "path": ["admin", "publisher", "change"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Admin Package Management",
+			"item": [
+				{
+					"name": "Save / Create Package",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"country_code\": \"IN\",\n    \"state_code\": \"GJ\"\n}"
+							"raw": "{\n    \"packageName\": \"Pro Monthly Plan\",\n    \"shortDescription\": \"Ideal for growing digital portals\",\n    \"description\": \"Allows publishing up to 100 news articles per month.\",\n    \"durationType\": \"MONTHLY\",\n    \"durationValue\": 1,\n    \"price\": 1500,\n    \"discount\": 10,\n    \"newsPublishLimit\": 100,\n    \"isUnlimited\": false,\n    \"features\": [],\n    \"status\": \"ACTIVE\"\n}"
 						},
-						"url": {
-							"raw": "{{base_url}}/admin/location/cities",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"admin",
-								"location",
-								"cities"
+						"url": { "raw": "{{base_url}}/admin/package/save", "host": ["{{base_url}}"], "path": ["admin", "package", "save"] }
+					}
+				},
+				{
+					"name": "Get Package Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<PACKAGE_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/package/getone", "host": ["{{base_url}}"], "path": ["admin", "package", "getone"] }
+					}
+				},
+				{
+					"name": "List Packages With Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"status\": \"ACTIVE\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/package/listwithpagination", "host": ["{{base_url}}"], "path": ["admin", "package", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List Packages Without Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"status\": \"ACTIVE\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/package/listwithoutpagination", "host": ["{{base_url}}"], "path": ["admin", "package", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Change Package Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<PACKAGE_OBJECT_ID>\",\n    \"status\": \"ACTIVE\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/package/change", "host": ["{{base_url}}"], "path": ["admin", "package", "change"] }
+					}
+				},
+				{
+					"name": "Archive / Soft Delete Package",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"id\": \"<PACKAGE_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/package/delete", "host": ["{{base_url}}"], "path": ["admin", "package", "delete"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Admin Purchase Tracking",
+			"item": [
+				{
+					"name": "List Purchases With Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10,\n    \"paymentStatus\": \"SUCCESS\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/purchase/listwithpagination", "host": ["{{base_url}}"], "path": ["admin", "purchase", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "List Purchases Without Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"paymentStatus\": \"SUCCESS\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/purchase/listwithoutpagination", "host": ["{{base_url}}"], "path": ["admin", "purchase", "listwithoutpagination"] }
+					}
+				},
+				{
+					"name": "Get Purchase Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"purchaseId\": \"<PURCHASE_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/admin/purchase/getone", "host": ["{{base_url}}"], "path": ["admin", "purchase", "getone"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "8. Publisher Self-Auth & Profile",
+			"item": [
+				{
+					"name": "Publisher Self Registration (Forces PENDING)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "fullName", "value": "Rajesh Sharma", "type": "text" },
+								{ "key": "email", "value": "rajesh@newsportal.com", "type": "text" },
+								{ "key": "mobileNumber", "value": "9876543210", "type": "text" },
+								{ "key": "password", "value": "secret123", "type": "text" },
+								{ "key": "confirmPassword", "value": "secret123", "type": "text" },
+								{ "key": "publisherType", "value": "<PUBLISHER_TYPE_ID>", "type": "text" },
+								{ "key": "publicationName", "value": "Gujarat Samachar Express", "type": "text" },
+								{ "key": "organizationType", "value": "<ORG_TYPE_ID>", "type": "text" },
+								{ "key": "address", "value": "102 Press Complex", "type": "text" },
+								{ "key": "pincode", "value": "380001", "type": "text" },
+								{ "key": "languages", "value": "[\"<LANG_ID>\"]", "type": "text" },
+								{ "key": "newsCategories", "value": "[\"<CAT_ID>\"]", "type": "text" },
+								{ "key": "coverageTypes", "value": "[\"<COV_ID>\"]", "type": "text" },
+								{ "key": "authorizedPersonName", "value": "Rajesh Sharma", "type": "text" },
+								{ "key": "designation", "value": "<DESIGNATION_ID>", "type": "text" },
+								{ "key": "authorizedMobile", "value": "9876543210", "type": "text" },
+								{ "key": "authorizedEmail", "value": "rajesh@newsportal.com", "type": "text" },
+								{ "key": "termsAccepted", "value": "true", "type": "text" },
+								{ "key": "privacyPolicyAccepted", "value": "true", "type": "text" },
+								{ "key": "informationConfirmed", "value": "true", "type": "text" }
 							]
 						},
-						"description": "Retrieves cities for a given country_code and state_code (e.g. IN, GJ)."
-					},
-					"response": []
+						"url": { "raw": "{{base_url}}/publisher/auth/register", "host": ["{{base_url}}"], "path": ["publisher", "auth", "register"] }
+					}
+				},
+				{
+					"name": "Publisher Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.IsSuccess && jsonData.Data && jsonData.Data.token) {",
+									"    pm.collectionVariables.set(\"publisher_token\", jsonData.Data.token);",
+									"    console.log(\"Publisher token saved:\", jsonData.Data.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+						"body": { "mode": "raw", "raw": "{\n    \"username\": \"rajesh@newsportal.com\",\n    \"password\": \"secret123\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/auth/login", "host": ["{{base_url}}"], "path": ["publisher", "auth", "login"] }
+					}
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/publisher/auth/getprofile", "host": ["{{base_url}}"], "path": ["publisher", "auth", "getprofile"] }
+					}
+				},
+				{
+					"name": "Edit Profile / Resubmit Application",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" }],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "publicationName", "value": "Gujarat Samachar Updated", "type": "text" },
+								{ "key": "address", "value": "102 Updated Press Complex", "type": "text" }
+							]
+						},
+						"url": { "raw": "{{base_url}}/publisher/auth/editprofile", "host": ["{{base_url}}"], "path": ["publisher", "auth", "editprofile"] }
+					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"oldPassword\": \"secret123\",\n    \"newPassword\": \"newsecret123\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/auth/changepassword", "host": ["{{base_url}}"], "path": ["publisher", "auth", "changepassword"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "9. Publisher Available Packages",
+			"item": [
+				{
+					"name": "List Available Active Packages (Approved Publishers Only)",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/publisher/package/available", "host": ["{{base_url}}"], "path": ["publisher", "package", "available"] }
+					}
+				},
+				{
+					"name": "Get Package Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"packageId\": \"<PACKAGE_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/package/getone", "host": ["{{base_url}}"], "path": ["publisher", "package", "getone"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "10. Publisher Purchase & Active Usage",
+			"item": [
+				{
+					"name": "Initiate Package Purchase (1 Active Package Rule)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"packageId\": \"<PACKAGE_OBJECT_ID>\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/purchase/initiate", "host": ["{{base_url}}"], "path": ["publisher", "purchase", "initiate"] }
+					}
+				},
+				{
+					"name": "Verify Payment & Activate Package",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"purchaseId\": \"<PURCHASE_OBJECT_ID>\",\n    \"razorpayOrderId\": \"<ORDER_ID>\",\n    \"razorpayPaymentId\": \"pay_sim_12345\",\n    \"razorpaySignature\": \"simulated_signature\"\n}" },
+						"url": { "raw": "{{base_url}}/publisher/purchase/verify", "host": ["{{base_url}}"], "path": ["publisher", "purchase", "verify"] }
+					}
+				},
+				{
+					"name": "Get Active Package & Live Usage",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" }],
+						"url": { "raw": "{{base_url}}/publisher/purchase/active", "host": ["{{base_url}}"], "path": ["publisher", "purchase", "active"] }
+					}
+				},
+				{
+					"name": "Purchase History With Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{\n    \"page\": 1,\n    \"limit\": 10\n}" },
+						"url": { "raw": "{{base_url}}/publisher/purchase/listwithpagination", "host": ["{{base_url}}"], "path": ["publisher", "purchase", "listwithpagination"] }
+					}
+				},
+				{
+					"name": "Purchase History Without Pagination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "{{publisher_token}}", "type": "text" },
+							{ "key": "Content-Type", "value": "application/json", "type": "text" }
+						],
+						"body": { "mode": "raw", "raw": "{}" },
+						"url": { "raw": "{{base_url}}/publisher/purchase/listwithoutpagination", "host": ["{{base_url}}"], "path": ["publisher", "purchase", "listwithoutpagination"] }
+					}
 				}
 			]
 		}
 	],
 	"variable": [
-		{
-			"key": "base_url",
-			"value": "http://localhost:3050",
-			"type": "string"
-		},
-		{
-			"key": "token",
-			"value": "",
-			"type": "string"
-		}
+		{ "key": "base_url", "value": "http://localhost:3050", "type": "string" },
+		{ "key": "token", "value": "", "type": "string" },
+		{ "key": "publisher_token", "value": "", "type": "string" }
 	]
 }

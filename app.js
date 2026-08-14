@@ -38,7 +38,7 @@ const mongooseOptions = {
   family: 4,
   readPreference: 'primary',
   retryWrites: true,
-  tls: true,
+  tls: process.env.MONGO_TLS === 'true',
   tlsAllowInvalidCertificates: false,
 };
 
@@ -51,10 +51,24 @@ const adminpaths = [
   { pathUrl: '/user', routeFile: './routes/admin/adminuser' },
   { pathUrl: '/location', routeFile: './routes/Location/location' },
   { pathUrl: '/role', routeFile: './routes/role/role' },
+  { pathUrl: '/master', routeFile: './routes/admin/masters' },
+  { pathUrl: '/publisher', routeFile: './routes/admin/publisher' },
+  { pathUrl: '/package', routeFile: './routes/admin/package' },
+  { pathUrl: '/purchase', routeFile: './routes/admin/purchase' },
 ];
 
 adminpaths.forEach((path) => {
   app.use('/admin' + path.pathUrl, require(path.routeFile));
+});
+
+const publisherpaths = [
+  { pathUrl: '/auth', routeFile: './routes/publisher/auth' },
+  { pathUrl: '/package', routeFile: './routes/publisher/package' },
+  { pathUrl: '/purchase', routeFile: './routes/publisher/purchase' },
+];
+
+publisherpaths.forEach((path) => {
+  app.use('/publisher' + path.pathUrl, require(path.routeFile));
 });
 app.use(function (err, req, res, next) {
   console.error("Global Express Error Handler caught error:", err);

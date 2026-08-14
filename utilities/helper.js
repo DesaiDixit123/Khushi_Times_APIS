@@ -48,6 +48,15 @@ exports.authenticateToken = async (req, res, next) => {
                     const adminModel = primary.model(constants.MODELS.admins, Admin);
                     const admin = await adminModel.findById(auth.adminId).select("status").lean();
                     if (!admin || admin.status === false) return response.unauthorisedRequest(res);
+                } else if (auth.publisherId) {
+                    const Publisher = require("../models/publisher/publishers.model");
+                    const constants = require("./constants");
+                    const mongoConnection = require("./connections");
+                    let primary = mongoConnection.useDb(constants.DEFAULT_DB);
+                    const publisherModel = primary.model(constants.MODELS.publishers, Publisher);
+                    const publisher = await publisherModel.findById(auth.publisherId).select("status").lean();
+                    if (!publisher || publisher.status === 'REJECTED') return response.unauthorisedRequest(res);
+                    req.publisher = publisher;
                 } else if (auth.driverId) {
                     const Driver = require("../models/drivers.model");
                     const driverModel = mongoose.model("drivers", Driver);
