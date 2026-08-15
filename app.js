@@ -33,7 +33,7 @@ app.use('/uploads', (req, res, next) => {
 });
 app.use('/uploads', express.static(LocalUploader.getResolvedDir()));
 const mongooseOptions = {
-  bufferCommands: false,
+  bufferCommands: true,
   serverSelectionTimeoutMS: 15000,
   connectTimeoutMS: 15000,
   socketTimeoutMS: 45000,

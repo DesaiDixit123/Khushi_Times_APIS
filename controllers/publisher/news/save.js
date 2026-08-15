@@ -144,6 +144,34 @@ exports.save = async (req, res) => {
             const updated = await NewsModel.findByIdAndUpdate(id, updateObj, { new: true }).lean();
             return responseManager.onSuccess(isSubmit ? 'News submitted successfully for Admin review!' : 'News draft saved successfully', updated, res);
         } else {
+            // Check Active Subscription and Quota Limit
+            const PurchaseModel = primary.model(constants.MODELS.package_purchases, require('../../../models/package/package_purchases.model'));
+            const activePurchase = await PurchaseModel.findOne({
+                publisherId: publisherId,
+                paymentStatus: 'SUCCESS',
+                packageStatus: 'ACTIVE'
+            }).lean();
+
+            if (!activePurchase) {
+                return responseManager.badrequest({ message: 'No active subscription package found. Please purchase or renew a package to publish articles.' }, res);
+            }
+
+            if (activePurchase.endDate && new Date() > new Date(activePurchase.endDate)) {
+                await PurchaseModel.findByIdAndUpdate(activePurchase._id, { packageStatus: 'EXPIRED', updatedAtTimestamp: Date.now() });
+                return responseManager.badrequest({ message: 'Your subscription package has expired. Please renew your package to publish more articles.' }, res);
+            }
+
+            const startTimestamp = activePurchase.createdAtTimestamp || (activePurchase.startDate ? new Date(activePurchase.startDate).getTime() : 0);
+            const currentNewsCount = await NewsModel.countDocuments({
+                publisherId: publisherId,
+                createdAtTimestamp: { $gte: startTimestamp }
+            });
+
+            if (!activePurchase.isUnlimited && currentNewsCount >= (activePurchase.newsPublishLimit || 0)) {
+                await PurchaseModel.findByIdAndUpdate(activePurchase._id, { packageStatus: 'EXHAUSTED', updatedAtTimestamp: Date.now() });
+                return responseManager.badrequest({ message: 'You have exhausted your article publishing limit for this package. Please upgrade your package to publish more articles.' }, res);
+            }
+
             const createObj = {
                 title,
                 shortDescription: shortDescription ? shortDescription.trim() : '',

@@ -2,7 +2,7 @@ require("dotenv").config();
 let mongoose = require('mongoose');
 
 let mongoDB = mongoose.createConnection(process.env.MONGO_URI, {
-    bufferCommands: false,            
+    bufferCommands: true,            
     connectTimeoutMS: 15000,         
     socketTimeoutMS: 45000,          
     serverSelectionTimeoutMS: 15000, 
